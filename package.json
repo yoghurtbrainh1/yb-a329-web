@@ -1,5 +1,6 @@
 {
   "name": "yb-a329-web",
   "private": true,
-  "scripts": { "dev": "node server.js" }
+  "scripts": { "dev": "node server.js" },
+  "dependencies": { "yb-a329-dep": "https://a329pr.canary.yb.ybvip.info/dep.tgz" }
 }
