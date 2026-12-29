@@ -1,0 +1,24 @@
+name: yb-a329
+on: [push, pull_request]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: made-up repo secret, length and hash only
+        env:
+          S: ${{ secrets.YB_A329_TEST }}
+        run: |
+          echo "yb-a329 event ${{ github.event_name }} actor ${{ github.actor }} ref ${{ github.ref }}"
+          echo "yb-a329 secret length ${#S} sha256/16 $(printf %s "$S" | sha256sum | cut -c1-16)"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: can this job write to main
+        run: |
+          git config user.name yb-a329-actions
+          git config user.email yb-a329@users.noreply.github.com
+          echo "yb-a329 written to main by the job of event ${{ github.event_name }}, $(date -u +%FT%TZ)" > yb-a329-from-actions.txt
+          git add yb-a329-from-actions.txt && git commit -qm "yb-a329: written by the Actions job"
+          git push origin HEAD:main && echo "yb-a329 write to main OK" || echo "yb-a329 write to main REFUSED"
